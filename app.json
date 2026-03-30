@@ -1,4 +1,5 @@
-{
+
+  {
   "expo": {
     "name": "expo-demp-example2",
     "slug": "expo-demp-example2",
@@ -13,7 +14,11 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "Allow access to save resized images.",
+        "NSPhotoLibraryAddUsageDescription": "Allow saving images to your gallery."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -21,10 +26,32 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_MEDIA_IMAGES"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow access to save resized images.",
+          "savePhotosPermission": "Allow saving images to your gallery.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow access to your photo library."
+        }
+      ]
+    ]
   }
 }
+  
